@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital friend gallery</title>
+<meta name="claude:search" content="A shared friendship scrapbook styled as an 8-bit video game. Friends pick a pixel character, leave sticky notes for each other, and sort pictures into folders. It has a black arcade screen with scanlines, a score bar and a pixel night scene. Also known as a digital guestbook, memory wall or shared photo album.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="pixel-grid">
+<div class="screen-wipe" id="wipe"></div>
+<div class="crt-overlay"></div>
+<div class="particle-container" id="particles"></div>
+
+<header class="hud">
+  <div class="hud-stats">
+    <span class="hud-score">Score <b id="hud-score">000000</b></span>
+    <span class="hud-lives" aria-hidden="true"></span>
+    <span class="hud-level">Lvl <b id="hud-level">01</b></span>
+    <span class="hud-timer">Time <b id="hud-time">00:00</b></span>
+    <button class="hud-sound" id="sound" data-act="sound" aria-pressed="false">Sound off</button>
+  </div>
+  <nav class="nav" aria-label="Main" id="nav">
+    <a href="#home">Home</a>
+    <a href="#notes">Notes</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#friends">Friends</a>
+    <button data-act="search">Search</button>
+  </nav>
+  <button class="hud-me" id="hud-me" data-act="me"></button>
+</header>
+
+<main class="screen" id="view"></main>
+
+<footer class="footer">
+  <div class="pixel-separator" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="game-over">To be continued</p>
+  <p><span class="pixel-coin"></span> Made for friends <span class="pixel-coin"></span></p>
+</footer>
+
+<dialog id="form" class="panel" aria-labelledby="form-title"></dialog>
+<dialog id="lightbox" class="lightbox" aria-label="Picture preview"></dialog>
+<dialog id="search" class="panel search" aria-label="Search">
+  <div class="search-bar">
+    <label class="sr" for="search-input">Search notes, friends and pictures</label>
+    <input id="search-input" type="search" placeholder="Search notes, friends, pictures" autocomplete="off">
+    <button class="btn" data-act="close">Close</button>
+  </div>
+  <div id="search-results" aria-live="polite"></div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
